@@ -30,6 +30,11 @@
 		},
 		"entries": [
 			{
+				"type": "interface",
+				"name": "seo-interface",
+				"source": "src/seo-interface/index.ts"
+			},
+			{
 				"type": "display",
 				"name": "seo-display",
 				"source": "src/seo-display/index.ts"

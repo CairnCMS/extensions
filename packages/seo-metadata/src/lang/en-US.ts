@@ -1,14 +1,49 @@
 export default {
 	seo_plugin: {
+		fields: {
+			no_index: 'No Index',
+			no_follow: 'No Follow',
+			change_frequency: 'Change Frequency',
+			priority: 'Priority',
+		},
 		status: {
 			ideal: 'Ideal',
 			too_short: 'Too Short',
 			too_long: 'Too Long',
 			missing: 'Missing',
 		},
+		interface: {
+			sitemap_settings: 'Sitemap Settings',
+			search_controls: 'Search Engine Controls',
+			length_hint: '{min}-{max} characters recommended. (Current: {length})',
+			generate_from_template: 'Generate from template',
+			default_value: 'Default: {value}',
+			hidden_from_search: 'This page will be hidden from search engines',
+			links_not_followed_warning: "Links on this page won't be followed by search engines",
+			hidden_and_not_followed: "This page will be hidden and links won't be followed",
+		},
+		tooltips: {
+			sitemap_settings: 'Control how search engines crawl and index your site',
+			search_controls: 'Control how search engines interact with this page',
+			change_frequency: 'How often the content is likely to change',
+			priority: 'Priority of this URL relative to other pages',
+			no_index: 'Prevents search engines from indexing this page',
+			no_follow: 'Prevents search engines from following links on this page',
+		},
+		placeholders: {
+			enter_title: 'Enter your SEO title',
+			enter_description: 'Enter your meta description',
+		},
 		ui: {
+			tabs: {
+				basic: 'Basic',
+				advanced: 'Advanced',
+				custom_fields: 'Custom Fields',
+				label: 'SEO configuration',
+			},
 			translations_display_hint:
 				'Each translation has its own SEO status. To see them, set the display of {field} to Translations, with template {template}.',
+			page_title: 'Page Title',
 			meta_description: 'Meta Description',
 			og_image_missing: 'Missing',
 			preview_title: 'Enter a title to see preview',
@@ -23,6 +58,22 @@ export default {
 			additional_fields_label: 'Additional Fields',
 			required_count: '{count} required',
 			optional_count: '{count} optional',
+		},
+		frequencies: {
+			always: 'Always',
+			hourly: 'Hourly',
+			daily: 'Daily',
+			weekly: 'Weekly',
+			monthly: 'Monthly',
+			yearly: 'Yearly',
+			never: 'Never',
+		},
+		priorities: {
+			very_high: 'Very High (1.0)',
+			high: 'High (0.8)',
+			medium: 'Medium (0.5)',
+			low: 'Low (0.3)',
+			very_low: 'Very Low (0.1)',
 		},
 	},
 };
