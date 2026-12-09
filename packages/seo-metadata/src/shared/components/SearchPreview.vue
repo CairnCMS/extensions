@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { useStores } from '@cairncms/extensions-sdk';
+import { computed, ref } from 'vue';
+import { useSeoI18n } from '../../lang/use-seo-i18n';
+import { truncate } from '../utils';
+
+defineProps<{
+	title: string;
+	metaDescription: string;
+	collection: string;
+}>();
+
+const { t } = useSeoI18n();
+const { useServerStore } = useStores();
+
+function getFavicon(): string {
+	return (
+		window.document.querySelector("link[rel='apple-touch-icon']")?.getAttribute('href') ||
+		window.document.querySelector("link[rel='icon']")?.getAttribute('href') ||
+		window.document.querySelector("link[rel='shortcut icon']")?.getAttribute('href') ||
+		'/favicon.ico'
+	);
+}
+
+const showFavicon = ref(true);
+const websiteUrl = window.location.origin;
+const projectName = computed(() => useServerStore().info?.project?.project_name ?? '');
+</script>
+
+<template>
+	<div class="field">
+		<label class="label field-label type-label">{{ t('seo_plugin.ui.search_preview_label') }}</label>
+		<div class="search-container">
+			<div class="search-preview">
+				<div class="preview-url">
+					<img
+						v-if="showFavicon"
+						:src="getFavicon()"
+						class="preview-url-favicon"
+						width="20"
+						height="20"
+						alt="favicon"
+						@error="showFavicon = false"
+					/>
+					<v-icon v-else name="public" small class="preview-url-favicon" />
+					<div class="preview-url-text">
+						<p class="truncate">
+							{{ projectName }}
+						</p>
+						<p class="url-path-container truncate">
+							<span class="preview-url-path">{{ websiteUrl }}</span>
+							<span class="preview-url-arrow">›</span>
+							<span class="preview-url-path">{{ collection }}</span>
+						</p>
+					</div>
+				</div>
+				<div class="preview-title">
+					{{ truncate(title, 60) || t('seo_plugin.ui.preview_title') }}
+				</div>
+				<div class="preview-description">
+					{{ truncate(metaDescription, 160) || t('seo_plugin.ui.preview_description') }}
+				</div>
+			</div>
+		</div>
+	</div>
+</template>
+
+<style lang="scss" scoped>
+.field {
+	display: flex;
+	flex-direction: column;
+}
+
+.label {
+	margin-bottom: 0.5rem;
+}
+
+.search-container {
+	background-color: var(--background-page);
+	border: 2px solid var(--border-normal);
+	border-radius: var(--border-radius);
+	padding: 1.5rem;
+}
+
+.search-preview {
+	border-radius: var(--border-radius);
+	font-family: arial, sans-serif;
+	max-width: 600px;
+	padding: 0;
+}
+
+.preview-url {
+	align-items: center;
+	color: var(--foreground-normal);
+	display: flex;
+	font-size: 12px;
+	gap: 8px;
+	line-height: 1.3;
+	margin-bottom: 4px;
+
+	.preview-url-favicon {
+		margin-right: 4px;
+	}
+
+	.preview-url-text {
+		color: var(--foreground-subdued);
+		flex: 1;
+		font-size: 12px;
+		min-width: 0;
+		width: 100%;
+
+		p {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	.url-path-container {
+		align-items: center;
+		display: flex;
+
+		.preview-url-arrow {
+			flex-shrink: 0;
+			margin: 0 4px;
+		}
+
+		.preview-url-path {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+}
+
+.preview-title {
+	color: var(--primary);
+	cursor: pointer;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.3;
+	margin-bottom: 3px;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.preview-description {
+	color: var(--foreground-subdued);
+	font-size: 14px;
+	line-height: 1.58;
+	word-wrap: break-word;
+}
+</style>

@@ -1,0 +1,63 @@
+{
+	"name": "@cairncms/extension-seo-metadata",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Edit page titles, descriptions, social images, and indexing hints for each item",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/CairnCMS/extensions.git",
+		"directory": "packages/seo-metadata"
+	},
+	"license": "GPL-3.0-only",
+	"author": "The CairnCMS Authors",
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"scripts": {
+		"build": "cairncms-extension build",
+		"typecheck": "vue-tsc --noEmit",
+		"test": "vitest run"
+	},
+	"cairncms:extension": {
+		"type": "bundle",
+		"path": {
+			"app": "dist/app.js",
+			"api": "dist/api.js"
+		},
+		"entries": [
+			{
+				"type": "display",
+				"name": "seo-display",
+				"source": "src/seo-display/index.ts"
+			}
+		],
+		"host": "^1.8.0"
+	},
+	"devDependencies": {
+		"@cairncms/extensions-sdk": "^1.8.1",
+		"@cairncms/format-title": "^1.8.1",
+		"@vitejs/plugin-vue": "^6.0.8",
+		"@vue/test-utils": "^2.4.6",
+		"happy-dom": "^20.10.0",
+		"jsdom": "^26.1.0",
+		"micromustache": "^8.0.3",
+		"sass": "^1.102.0",
+		"typescript": "5.6.3",
+		"vitest": "^3.2.0",
+		"vue": "3.5.38",
+		"vue-i18n": "^11.4.18",
+		"vue-tsc": "^3.3.9"
+	},
+	"keywords": [
+		"cairncms",
+		"cairncms-extension",
+		"seo",
+		"metadata",
+		"open-graph",
+		"sitemap"
+	]
+}
