@@ -10,6 +10,7 @@ body:
         - Address Completion
         - Formatter
         - Live Preview
+        - SEO Metadata
         - Other / not extension-specific
     validations:
       required: true

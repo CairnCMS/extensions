@@ -1,0 +1,49 @@
+.neutral {
+	--v-icon-color: var(--foreground-subdued);
+}
+
+.warning {
+	--v-icon-color: var(--warning);
+}
+
+.success {
+	--v-icon-color: var(--success);
+}
+
+.error {
+	--v-icon-color: var(--danger);
+}
+
+.header-label {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.preview-box {
+	display: flex;
+	flex-direction: column;
+	min-width: 300px;
+	padding: 12px;
+	max-width: 400px;
+	width: 100%;
+	gap: 12px;
+	align-items: flex-start;
+
+	&-item {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+		gap: 4px;
+
+		.left {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+		}
+
+		&.border-bottom-dash {
+			border-bottom: 1px dashed var(--border-normal);
+		}
+	}
+}
