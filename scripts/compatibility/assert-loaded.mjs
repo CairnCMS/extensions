@@ -7,9 +7,9 @@ const APP_TYPES = new Set(['interface', 'display', 'layout', 'module', 'panel', 
 const SERVER_TYPES = new Set(['hook', 'endpoint']);
 const HYBRID_TYPES = new Set(['operation']);
 
-// The generated app entrypoint pushes a bundle's app entries into per-type
-// collections. Asserting those push lines is how a bundle's app side is proven
-// discovered, since the diagnostics entries list carries server entries only.
+// A bundle's diagnostics row names its entries but cannot show that the browser
+// receives them. The generated app entrypoint pushes each app entry into its
+// per-type collection, so asserting those push lines proves the app side is served.
 const BUNDLE_APP_COLLECTIONS = {
 	interface: 'interfaces',
 	display: 'displays',
@@ -140,14 +140,21 @@ async function assertBundle(pkg) {
 	const unsupported = pkg.entries.filter((entry) => !SERVER_TYPES.has(entry.type) && !APP_TYPES.has(entry.type));
 	const problems = [];
 
+	if (pkg.entries.length === 0) {
+		problems.push('bundle declares no entries');
+	}
+
 	for (const entry of unsupported) {
 		problems.push(`entry "${entry.name}" has type "${entry.type}"; extend scripts/compatibility/assert-loaded.mjs`);
 	}
 
-	const expected = serverEntries.length > 0 ? 'loaded' : 'discovered';
+	// A bundle without server entries runs only in the browser, so discovered is its
+	// correct status. CairnCMS 1.8 records it as loaded.
+	const accepted = serverEntries.length > 0 ? ['loaded'] : ['discovered', 'loaded'];
 
-	if (row?.status !== expected) {
-		problems.push(`status ${describe(row)}, expected "${expected}"`);
+	if (!accepted.includes(row?.status)) {
+		const expected = accepted.map((status) => `"${status}"`).join(' or ');
+		problems.push(`status ${describe(row)}, expected ${expected}`);
 	}
 
 	for (const entry of serverEntries) {
@@ -159,7 +166,7 @@ async function assertBundle(pkg) {
 	}
 
 	if (appEntries.length > 0) {
-		let sources = '';
+		let sources = null;
 
 		try {
 			sources = await getAppSources();
@@ -167,7 +174,7 @@ async function assertBundle(pkg) {
 			problems.push(`app sources unavailable (${error.message})`);
 		}
 
-		if (sources !== '') {
+		if (sources !== null) {
 			if (!sources.includes(`loadExtension("${pkg.name}"`)) {
 				problems.push('app side is not referenced by the generated app entrypoint');
 			}
