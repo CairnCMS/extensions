@@ -7,6 +7,9 @@ import { useSeoI18n } from '../lang/use-seo-i18n';
 import SearchPreview from '../shared/components/SearchPreview.vue';
 import { isEmptyValue, isPlainObject, nextRovingValue } from '../shared/utils';
 
+import Analysis from './analysis/components/Analysis.vue';
+import FocusKeyphrase from './components/FocusKeyphrase.vue';
+
 import MetaDescriptionField from './components/MetaDescriptionField.vue';
 import TitleField from './components/TitleField.vue';
 import { searchControls, sitemapFields } from './fields';
@@ -98,6 +101,7 @@ const initialAdditionalFields = { ...props.value?.additional_fields };
 
 const showAdvancedTab = computed(() => props.showSitemap || props.showSearchControls);
 const showCustomFieldsTab = computed(() => additionalFields.value?.length > 0);
+const showAnalysisTab = computed(() => !!props.showFocusKeyphrase);
 
 const missingRequiredCount = computed(() => {
 	const values = internalValue.value.additional_fields ?? {};
@@ -115,6 +119,7 @@ const tabs = computed(() =>
 			show: showCustomFieldsTab.value,
 			missingRequired: missingRequiredCount.value,
 		},
+		{ value: 'analysis', label: t('seo_plugin.ui.tabs.analysis'), show: showAnalysisTab.value },
 	].filter((tab) => tab.show)
 );
 
@@ -285,6 +290,30 @@ function onTabKeydown(event: KeyboardEvent) {
 					@update:model-value="updateField('additional_fields', $event)"
 				/>
 			</div>
+		</div>
+
+		<div
+			v-else-if="currentTab === 'analysis'"
+			:id="`${idPrefix}-panel`"
+			role="tabpanel"
+			tabindex="0"
+			:aria-labelledby="`${idPrefix}-tab-analysis`"
+			class="tab-content"
+		>
+			<FocusKeyphrase
+				v-if="showFocusKeyphrase"
+				:model-value="internalValue.focus_keyphrase || ''"
+				:disabled="props.disabled"
+				@update:model-value="updateField('focus_keyphrase', $event)"
+			/>
+
+			<Analysis
+				:focus-keyphrase="internalValue.focus_keyphrase || ''"
+				:title="internalValue.title || ''"
+				:description="internalValue.meta_description || ''"
+				:slug-field="slugField"
+				:content-fields="contentFields"
+			/>
 		</div>
 	</div>
 </template>
