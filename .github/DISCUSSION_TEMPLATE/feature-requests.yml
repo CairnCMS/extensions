@@ -21,6 +21,7 @@ body:
         - Address Completion
         - Formatter
         - Live Preview
+        - SEO Metadata
         - Other / new extension idea
     validations:
       required: true

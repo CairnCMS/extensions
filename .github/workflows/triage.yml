@@ -22,6 +22,7 @@ jobs:
               'Address Completion': 'ext:address-completion',
               'Formatter': 'ext:formatter',
               'Live Preview': 'ext:live-preview',
+              'SEO Metadata': 'ext:seo-metadata',
             };
 
             const body = context.payload.issue.body ?? '';
