@@ -4,6 +4,7 @@ import { formatTitle } from '@cairncms/format-title';
 
 import { computed, ref, toRefs } from 'vue';
 import { useSeoI18n } from '../lang/use-seo-i18n';
+import OgImagePreview from '../shared/components/OgImagePreview.vue';
 import SearchPreview from '../shared/components/SearchPreview.vue';
 import { isEmptyValue, isPlainObject, nextRovingValue } from '../shared/utils';
 
@@ -11,6 +12,7 @@ import Analysis from './analysis/components/Analysis.vue';
 import FocusKeyphrase from './components/FocusKeyphrase.vue';
 
 import MetaDescriptionField from './components/MetaDescriptionField.vue';
+import OgImage from './components/OgImage.vue';
 import TitleField from './components/TitleField.vue';
 import { searchControls, sitemapFields } from './fields';
 
@@ -213,6 +215,24 @@ function onTabKeydown(event: KeyboardEvent) {
 				:meta-description="internalValue.meta_description"
 				:collection="props.collection || ''"
 			/>
+
+			<v-divider class="field" />
+
+			<OgImagePreview
+				v-if="props.showOgImage"
+				:title="internalValue.title"
+				:description="internalValue.meta_description"
+				:og-image="internalValue.og_image"
+				class="field"
+			>
+				<OgImage
+					:value="internalValue.og_image"
+					:disabled="props.disabled"
+					in-og-preview
+					crop
+					@input="updateField('og_image', $event)"
+				/>
+			</OgImagePreview>
 		</div>
 
 		<div

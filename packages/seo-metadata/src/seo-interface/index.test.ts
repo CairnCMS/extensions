@@ -17,6 +17,7 @@ describe('SEO interface options', () => {
 			expect.arrayContaining([
 				'titleTemplate',
 				'descriptionTemplate',
+				'showOgImage',
 				'showFocusKeyphrase',
 				'showSearchControls',
 				'showSitemap',

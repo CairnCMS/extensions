@@ -34,6 +34,9 @@ export default {
 			enter_title: 'Enter your SEO title',
 			enter_description: 'Enter your meta description',
 		},
+		preview: {
+			social_media_preview: 'Social Media Preview',
+		},
 		ui: {
 			tabs: {
 				basic: 'Basic',
@@ -42,6 +45,11 @@ export default {
 				analysis: 'Keyphrase',
 				label: 'SEO configuration',
 			},
+			platforms_label: 'Social platform',
+			no_file_access: "You don't have access to files",
+			image_external: 'This image is a web address, not a file from the library. It is kept as is but not loaded here.',
+			image_invalid: "This image value doesn't point to a file in the library, so no preview is shown.",
+			details_refresh_failed: 'File details were saved, but the preview could not be refreshed.',
 			translations_display_hint:
 				'Each translation has its own SEO status. To see them, set the display of {field} to Translations, with template {template}.',
 			focus_keyphrase: 'Focus Keyphrase',
@@ -64,6 +72,9 @@ export default {
 			additional_fields_label: 'Additional Fields',
 			required_count: '{count} required',
 			optional_count: '{count} optional',
+			upload_image_preview: 'Upload an image to preview how your links will appear when shared on social media',
+			social_preview_desc: 'Preview how your content will look when shared on social media.',
+			recommend_image_size: 'Recommended Image Size',
 		},
 		frequencies: {
 			always: 'Always',
@@ -80,6 +91,10 @@ export default {
 			medium: 'Medium (0.5)',
 			low: 'Low (0.3)',
 			very_low: 'Very Low (0.1)',
+		},
+		image_size: {
+			pixels: '1200 × 630 pixels',
+			ratio: '1.91:1 aspect ratio',
 		},
 		analysis: {
 			label: 'Analysis',

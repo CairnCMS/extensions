@@ -43,6 +43,18 @@ export default defineInterface({
 			},
 		},
 		{
+			field: 'showOgImage',
+			name: 'Social Media Image',
+			type: 'boolean',
+			meta: {
+				note: 'Adds an Open Graph image field for social media sharing',
+				width: 'full',
+			},
+			schema: {
+				default_value: false,
+			},
+		},
+		{
 			name: 'Additional SEO Fields',
 			field: 'divider-meta',
 			type: 'alias',
